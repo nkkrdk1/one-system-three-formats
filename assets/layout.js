@@ -4,6 +4,7 @@ import { isDemo } from './data.js';
 const page = document.body.dataset.page;
 const links = [
   ['gallery', 'index.html', 'Gallery'],
+  ['assignment', 'assignment.html', 'Assignment'],
   ['upload', 'upload.html', 'Upload'],
   ['resources', 'resources.html', 'Resources'],
 ];

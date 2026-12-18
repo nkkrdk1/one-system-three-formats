@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assignment · One System, Three Formats</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/layout.js"></script>
+  <script type="module" src="assets/dice.js"></script>
+</head>
+<body data-page="assignment">
+  <main class="assignment">
+    <p class="eyebrow">Exercise</p>
+    <h1>One System, Three Formats</h1>
+    <p class="lede">Figma Auto Layout &amp; Components (+ Properties)</p>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#preparation">Preparation</a>
+      <a href="#brief">The brief</a>
+      <a href="#formats">1. Formats</a>
+      <a href="#constraints">2. Constraints</a>
+      <a href="#auto-layout">3. Auto Layout</a>
+      <a href="#components">4. Components</a>
+      <a href="#deliverable">5. Deliverable</a>
+    </nav>
+
+    <section id="preparation">
+      <h2>Preparation exercises</h2>
+      <div class="resources">
+        <a class="resource" href="https://www.figma.com/community/file/784448220678228461/figma-auto-layout-playground" target="_blank" rel="noopener">
+          <span class="tag">Step 1 · Auto Layout</span>
+          <h3>Figma Auto Layout Playground</h3>
+          <p>Go through every tutorial and exercise to gain understanding of Auto Layout in Figma.</p>
+          <span class="go">Open in Figma Community ↗</span>
+        </a>
+        <a class="resource" href="https://www.figma.com/community/file/1100581138025393004/component-properties-playground" target="_blank" rel="noopener">
+          <span class="tag">Step 2 · Components</span>
+          <h3>Component Properties Playground</h3>
+          <p>Go through every tutorial and exercise to gain understanding of components, component sets and component properties in Figma.</p>
+          <span class="go">Open in Figma Community ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="brief" class="brief">
+      <h2>The brief</h2>
+      <p class="big">You’re designing a <strong>10-Year Reunion Invitation</strong>: an invitation to your class's 10-year reunion (2036). Date, place, program, RSVP, and who's on the organising committee.</p>
+      <p>Be psychic (or creative) and create a poster consisting of themes and visuals that you think are relevant in 10 years' time.</p>
+      <p>You're not only designing a poster. You're designing <strong>a small system of components</strong> and using it to build <strong>three formats</strong> of the same event. If the system is built well, adapting it to a new format takes minutes, not hours.</p>
+    </section>
+
+    <section id="formats">
+      <h2><span class="num">1</span> Requirements: three formats, one set of components</h2>
+      <div class="formats">
+        <figure><div class="shape" style="aspect-ratio: 842 / 1191"></div><figcaption><b>Poster</b>A3 portrait · 842 × 1191 px</figcaption></figure>
+        <figure><div class="shape" style="aspect-ratio: 1080 / 1920"></div><figcaption><b>Story</b>1080 × 1920 px</figcaption></figure>
+        <figure><div class="shape" style="aspect-ratio: 1 / 1"></div><figcaption><b>Square post</b>1080 × 1080 px</figcaption></figure>
+      </div>
+      <p class="note">All three formats are built from instances of the same set of main components. <strong>No detaching.</strong></p>
+    </section>
+
+    <section id="constraints">
+      <h2><span class="num">2</span> Constraints 🎲 Roll the dice twice</h2>
+      <p>Roll a die twice and follow both constraints you land on. Roll again if you get the same one twice.</p>
+      <ol class="dice-list" id="dice-list">
+        <li data-n="1"><b>Type only.</b> No images or illustrations, only type, shapes and color.</li>
+        <li data-n="2"><b>Two colors + black/white.</b> That's the whole palette.</li>
+        <li data-n="3"><b>One typeface.</b> Hierarchy only through size, weight and spacing.</li>
+        <li data-n="4"><b>8-pt grid.</b> All gaps and padding must be multiples of 8.</li>
+        <li data-n="5"><b>Bilingual.</b> Everything in English + one more language, switchable via a variant or boolean.</li>
+        <li data-n="6"><b>Theme switch.</b> One variant property flips the whole design between “Day” and “Night” (or “Spooky” and “Cute”).</li>
+      </ol>
+      <div class="roll">
+        <button class="btn" type="button" id="roll">🎲 Roll twice for me</button>
+        <p class="status" id="roll-result" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="auto-layout">
+      <h2><span class="num">3</span> Auto Layout everywhere</h2>
+      <ul class="checks">
+        <li>Each format's top frame is an Auto Layout frame, and everything within should adapt to a manual resizing.</li>
+        <li>Except for up to <strong>3 absolute positioned groups of layers per format</strong> (for instance festive illustrations or confetti), everything is built using Auto Layout.</li>
+      </ul>
+    </section>
+
+    <section id="components">
+      <h2><span class="num">4</span> Component requirements</h2>
+      <p>Design and build at least these 4 components. Name every property clearly (<code>Show icon</code>, <code>Label</code>, <code>Icon</code>), not <code>Property 1</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Component</th><th>Example content</th></tr></thead>
+          <tbody>
+            <tr><td>Info row</td><td>icon + label + value (Date / Time / Place / Dress code)</td></tr>
+            <tr><td>Button / RSVP</td><td>“RSVP”, “Join the party”, “Sign up”</td></tr>
+            <tr><td>Badge / sticker</td><td>“18+”, “Costume required”, “Free bar”</td></tr>
+            <tr><td>Person card</td><td>host / organiser: photo, name, role</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="deliverable">
+      <h2><span class="num">5</span> Deliverable</h2>
+      <p>A Figma file (shared link, “can view”) with these pages:</p>
+      <ol class="pages">
+        <li><b>Cover</b> your name, track, the constraints you rolled</li>
+        <li><b>Components</b> all main components, neatly laid out and named (along with named properties)</li>
+        <li><b>Designs</b> the three formats mentioned above</li>
+      </ol>
+      <p>Also hand in <strong>one screenshot of the properties panel</strong> for your most advanced component.</p>
+      <a class="btn" href="upload.html">Go to upload →</a>
+    </section>
+  </main>
+</body>
+</html>
