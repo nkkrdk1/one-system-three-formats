@@ -14,6 +14,9 @@ create table if not exists public.submissions (
 
 alter table public.submissions enable row level security;
 
+-- Newer Supabase projects don't grant table access to the public roles automatically
+grant select, insert on public.submissions to anon, authenticated;
+
 -- Everyone can see the gallery
 drop policy if exists "Anyone can view submissions" on public.submissions;
 create policy "Anyone can view submissions"

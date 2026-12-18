@@ -5,5 +5,5 @@
 //
 // Leave both empty to run the site in local demo mode (data is kept only in
 // this browser).
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+export const SUPABASE_URL = 'https://nimirfegrphujrxylous.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_bvmG83FAEWPooOxXRWG13g_kPojrI5u';
