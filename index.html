@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery · One System, Three Formats</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/layout.js"></script>
+  <script type="module" src="assets/gallery.js"></script>
+</head>
+<body data-page="gallery">
+  <main>
+    <div class="gallery-head">
+      <div>
+        <h1>The gallery</h1>
+        <p class="lede">Halloween posters and reunion invitations, each built from a single set of Figma components. Click a poster to see the story and square versions too.</p>
+      </div>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <ul class="grid" id="grid" aria-label="Submissions"></ul>
+    <div class="state" id="state" hidden></div>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+    <div class="lb">
+      <div class="lb-top">
+        <h2 class="lb-title" id="lb-title"></h2>
+        <button class="icon-btn" id="lb-close" aria-label="Close">✕</button>
+      </div>
+      <div class="lb-stage">
+        <button class="icon-btn lb-prev" id="lb-prev" aria-label="Previous submission">←</button>
+        <img id="lb-img" alt="">
+        <button class="icon-btn lb-next" id="lb-next" aria-label="Next submission">→</button>
+      </div>
+      <div class="lb-bottom">
+        <div class="tabs" id="lb-tabs" role="group" aria-label="Format"></div>
+        <a class="lb-figma" id="lb-figma" target="_blank" rel="noopener">Open in Figma ↗</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
