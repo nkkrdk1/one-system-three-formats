@@ -12,9 +12,8 @@ const links = [
 const header = document.createElement('header');
 header.className = 'site-header';
 header.innerHTML = `
-  <a class="wordmark" href="index.html">
-    <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span>One System<br><b>Three Formats</b></span>
+  <a class="wordmark" href="index.html" aria-label="One System, Three Formats: home">
+    <dotlottie-wc class="logo" src="assets/logo.lottie" aria-hidden="true"></dotlottie-wc>
   </a>
   <nav aria-label="Main">
     ${links
@@ -23,6 +22,29 @@ header.innerHTML = `
       .join('')}
   </nav>`;
 document.body.prepend(header);
+
+// Animated logo (dotLottie): plays once on load and again on hover.
+// With reduced motion it jumps straight to the finished logo.
+const LOTTIE_WC = 'https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-wc@0.12.3/+esm';
+const logo = header.querySelector('.logo');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+import(LOTTIE_WC).then(() => customElements.whenDefined('dotlottie-wc')).then(() => {
+  const waitForPlayer = () => {
+    const player = logo.dotLottie;
+    if (!player) return requestAnimationFrame(waitForPlayer);
+    player.addEventListener('load', () => {
+      if (reduceMotion) player.setFrame(player.totalFrames - 1);
+      else player.play();
+    });
+    if (!reduceMotion) {
+      header.querySelector('.wordmark').addEventListener('mouseenter', () => {
+        player.stop();
+        player.play();
+      });
+    }
+  };
+  waitForPlayer();
+});
 
 if (isDemo) {
   const banner = document.createElement('div');
