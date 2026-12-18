@@ -1,4 +1,4 @@
-import { createSubmission, FORMATS } from './data.js';
+import { createSubmission, UPLOADS } from './data.js';
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const TYPES = ['image/png', 'image/jpeg', 'image/webp'];
@@ -17,15 +17,16 @@ const hints = {};
 
 // ---------- image drop zones ----------
 
-FORMATS.forEach(({ key, label, w, h }) => {
+UPLOADS.forEach(({ key, label, w, h, note }) => {
+  const size = w ? `${w} × ${h} px` : note;
   const wrap = document.createElement('div');
   wrap.className = 'drop';
   wrap.dataset.format = key;
   wrap.innerHTML = `
-    <div class="drop-label">${label} <span class="req">*</span><small>${w} × ${h} px</small></div>
+    <div class="drop-label">${label} <span class="req">*</span><small>${size}</small></div>
     <label class="drop-zone">
       <span class="drop-text">Drop image or click</span>
-      <input type="file" accept="${TYPES.join(',')}" aria-label="${label} image (${w} × ${h})">
+      <input type="file" accept="${TYPES.join(',')}" aria-label="${label} image (${size})">
     </label>
     <p class="hint"></p>`;
   const zone = wrap.querySelector('.drop-zone');
@@ -63,6 +64,7 @@ async function setFile(key, file, zone, w, h) {
   files[key] = file;
 
   // Friendly check of the proportions – a warning, not a blocker.
+  if (!w) return setHint(hint, 'ok', `✓ ${img.naturalWidth} × ${img.naturalHeight}`);
   const off = Math.abs(img.naturalWidth / img.naturalHeight - w / h) / (w / h);
   if (off > 0.03) {
     setHint(hint, 'warn', `${img.naturalWidth} × ${img.naturalHeight}: proportions differ from ${w} × ${h}.`);
@@ -83,7 +85,7 @@ nameInput.addEventListener('input', () => nameInput.removeAttribute('aria-invali
 
 function validate() {
   const problems = [];
-  FORMATS.forEach(({ key, label }) => {
+  UPLOADS.forEach(({ key, label }) => {
     if (!files[key]) {
       problems.push(`${label} image`);
       if (!hints[key].classList.contains('error')) setHint(hints[key], 'error', 'Required.');

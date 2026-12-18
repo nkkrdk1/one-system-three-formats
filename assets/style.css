@@ -113,7 +113,7 @@ dialog.lightbox::backdrop { background: transparent; }
 
 /* ---------- upload ---------- */
 .form { display: grid; gap: 32px; max-width: 900px; }
-.drops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+.drops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: start; }
 .drop { position: relative; display: flex; flex-direction: column; gap: 8px; }
 .drop-label { font-weight: 700; }
 .drop-label small { display: block; font-weight: 400; color: var(--muted); }
@@ -210,3 +210,5 @@ dialog.lightbox::backdrop { background: transparent; }
 .pages b { margin-right: 6px; }
 .assignment section .btn { margin-top: 12px; }
 @media (max-width: 720px) { .formats { gap: 12px; } }
+.drop[data-format='properties'] .drop-zone { aspect-ratio: 4 / 5; }
+.drop[data-format='properties'] .drop-zone img { object-fit: contain; background: #2c2c2c; }

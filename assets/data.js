@@ -7,6 +7,11 @@ export const FORMATS = [
   { key: 'story', label: 'Story', w: 1080, h: 1920 },
   { key: 'square', label: 'Square post', w: 1080, h: 1080 },
 ];
+// Everything a student uploads: the three formats + a screenshot of the properties panel.
+export const UPLOADS = [
+  ...FORMATS,
+  { key: 'properties', label: 'Properties panel', note: 'Screenshot, any size' },
+];
 
 export const isDemo = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 
@@ -39,6 +44,7 @@ export async function listSubmissions() {
       poster: url(row.poster_path),
       story: url(row.story_path),
       square: url(row.square_path),
+      properties: row.properties_path ? url(row.properties_path) : null,
     },
   }));
 }
@@ -50,7 +56,7 @@ export async function createSubmission({ contributor, figmaUrl, files }) {
   const paths = {};
   const uploaded = [];
   try {
-    for (const { key } of FORMATS) {
+    for (const { key } of UPLOADS) {
       const file = files[key];
       const ext = (file.name.split('.').pop() || 'png').toLowerCase();
       const path = `${id}/${key}.${ext}`;
@@ -69,6 +75,7 @@ export async function createSubmission({ contributor, figmaUrl, files }) {
       poster_path: paths.poster,
       story_path: paths.story,
       square_path: paths.square,
+      properties_path: paths.properties,
     });
     if (error) throw error;
   } catch (err) {
@@ -92,7 +99,7 @@ function demoList() {
 
 async function demoCreate({ contributor, figmaUrl, files }) {
   const images = {};
-  for (const { key } of FORMATS) images[key] = await shrink(files[key], 900);
+  for (const { key } of UPLOADS) images[key] = await shrink(files[key], 900);
   const list = demoList();
   list.unshift({
     id: crypto.randomUUID(),

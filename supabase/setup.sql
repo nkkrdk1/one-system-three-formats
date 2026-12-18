@@ -9,8 +9,12 @@ create table if not exists public.submissions (
   figma_url   text not null check (figma_url ~* '^https://([a-z0-9-]+\.)?figma\.com/'),
   poster_path text not null,
   story_path  text not null,
-  square_path text not null
+  square_path text not null,
+  properties_path text  -- screenshot of the properties panel (required by the upload form)
 );
+
+-- For projects set up before the screenshot field was added
+alter table public.submissions add column if not exists properties_path text;
 
 alter table public.submissions enable row level security;
 

@@ -1,4 +1,4 @@
-import { listSubmissions, FORMATS } from './data.js';
+import { listSubmissions, UPLOADS } from './data.js';
 
 const grid = document.getElementById('grid');
 const state = document.getElementById('state');
@@ -62,7 +62,7 @@ function render() {
 
 // ---------- lightbox ----------
 
-FORMATS.forEach(({ key, label }) => {
+UPLOADS.forEach(({ key, label }) => {
   const b = document.createElement('button');
   b.type = 'button';
   b.dataset.format = key;
@@ -81,7 +81,7 @@ function open(i, trigger) {
 
 function show() {
   const item = items[current];
-  const fmt = FORMATS.find((f) => f.key === format);
+  const fmt = UPLOADS.find((f) => f.key === format);
   lbTitle.innerHTML = '';
   lbTitle.append(item.contributor);
   const pos = document.createElement('span');
@@ -91,8 +91,10 @@ function show() {
   lbImg.src = item.images[format];
   lbImg.alt = `${fmt.label} by ${item.contributor}`;
   lbFigma.href = item.figmaUrl;
-  lbTabs.querySelectorAll('button').forEach((b) =>
-    b.setAttribute('aria-pressed', String(b.dataset.format === format)));
+  lbTabs.querySelectorAll('button').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.format === format));
+    b.hidden = !item.images[b.dataset.format]; // older entries have no properties screenshot
+  });
   const single = items.length < 2;
   document.getElementById('lb-prev').hidden = single;
   document.getElementById('lb-next').hidden = single;
